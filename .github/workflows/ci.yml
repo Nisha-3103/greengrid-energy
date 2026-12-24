@@ -16,6 +16,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run application tests
+        run: pytest -q
+
+      - name: Build Docker image
+        run: docker build -t greengrid-energy:test .
+
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v3
         with:
